@@ -338,8 +338,6 @@ namespace Engine
 		CharCamera* camera;
 		CharRasterizer* rasterizer;
 
-		bool screenRefresh;
-
 		bool printLogs;
 
 	public: // Bridged camera methods
@@ -493,12 +491,7 @@ namespace Engine
 		}
 
 		void beginRender();
-		void renderToScreen();
-
-		inline void scheduleScreenRefresh()
-		{
-			screenRefresh = true;
-		}
+		void renderToScreen(bool screenRefresh = true);
 
 		// Getters and setters
 
@@ -510,7 +503,16 @@ namespace Engine
 		inline void setPrintLogsEnabled(bool enabled)
 		{
 			printLogs = enabled;
-			screenRefresh = true;
+		}
+
+		inline void enableLogPrinting()
+		{
+			printLogs = true;
+		}
+
+		inline void disableLogPrinting()
+		{
+			printLogs = false;
 		}
 
 		inline CharTexture* getFramebuffer() const

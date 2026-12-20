@@ -20,7 +20,7 @@ int main1()
 
 	// Whether or not to print logs on screen when rendering
 	// Note: this is very unstable due to the nature of rendering to the console
-	engine->setPrintLogsEnabled(false);
+	engine->setPrintLogsEnabled(true);
 
 
 	/*

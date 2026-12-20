@@ -9,7 +9,7 @@
 namespace Engine
 {
 
-	ConsoleEngine::ConsoleEngine(const uint32_t width, const uint32_t height, float aspect, char clearChar) : width(width), height(height), clearChar(clearChar), screenRefresh(true), printLogs(false)
+	ConsoleEngine::ConsoleEngine(const uint32_t width, const uint32_t height, float aspect, char clearChar) : width(width), height(height), clearChar(clearChar), printLogs(false)
 	{
 		framebuffer = new CharTexture(width, height);
 		camera = new CharCamera();
@@ -30,7 +30,6 @@ namespace Engine
 		framebuffer = new CharTexture(width, height);
 		rasterizer->changeTarget(framebuffer);
 		clear();
-		screenRefresh = true;
 	}
 
 	void ConsoleEngine::beginRender()
@@ -38,7 +37,7 @@ namespace Engine
 		rasterizer->catchCamera();
 	}
 
-	void ConsoleEngine::renderToScreen()
+	void ConsoleEngine::renderToScreen(bool screenRefresh)
 	{
 		std::string str;
 		str.reserve(height * (width + 1));
@@ -54,18 +53,7 @@ namespace Engine
 			str.push_back('\n');
 		}
 
-		if (screenRefresh)
-		{
-#ifdef _WIN32
-			std::system("cls");
-#elif
-			std::system("clear");
-#endif
-		}
-
-		screenRefresh = false;
-
-		std::cout << "\033[H\033[2J" << str;
+		std::cout << (screenRefresh ? "\033[2J\033[3J\033[H" : "\033[2J\033[H") << str;
 
 		// Print logs if enabled
 		if (printLogs)
